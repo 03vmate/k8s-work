@@ -27,9 +27,9 @@ kubectl create namespace y76x67
 kubectl apply -f kubernetes/
 ```
 
-![](screenshots/01-frontend.png)
+![](images/01-frontend.png)
 
-![](screenshots/02-api-message.png)
+![](images/02-api-message.png)
 
 ## 5. Load generator
 
@@ -52,11 +52,11 @@ Kiserletek (interval / duration / concurrency):
 - kozepes: 2 / 2 / 1
 - magas: 1 / 10 / 10
 
-![](screenshots/06-low-load.png)
+![](images/06-low-load.png)
 
-![](screenshots/07-medium-load.png)
+![](images/07-medium-load.png)
 
-![](screenshots/08-high-load.png)
+![](images/08-high-load.png)
 
 ## 6. Eroforrasok
 
@@ -96,7 +96,7 @@ Scale down 5 perces ablak utan tortenik.
 - 08: 462%, 5 replika marad (max.)
 - 10: alacsony terheles, 5 -> 2 replika
 
-![](screenshots/10-scale-down.png)
+![](images/10-scale-down.png)
 
 ## 8. Fault tolerance
 
@@ -195,13 +195,13 @@ NAME     STATUS   AGE
 y76x67   Active   67m
 ```
 
-![](screenshots/11-helm-history.png)
+![](images/11-helm-history.png)
 
 ## 10. Teszteredmenyek
 
-![](screenshots/03-api-info-hostnames.png)
+![](images/03-api-info-hostnames.png)
 
-![](screenshots/04-api-compute.png)
+![](images/04-api-compute.png)
 
 Rolling update (1.0 -> 2.1):
 
