@@ -1,5 +1,7 @@
 # Kubernetes hazi feladat
 
+## 1. Alkalmazas
+
 - nginx-frontend: HTML oldal kiszolgalasa, /api es /health tovabbitasa a backendnek. Konfiguracio es HTML ConfigMap-bol.
 - python-backend: Flask app, vegpontok: /api/message, /api/info, /api/compute?seconds=x , /health.
 - python-load-generator: ugyanaz az image APP_MODE=load-generator modban, a backend Service-t terheli.
@@ -19,6 +21,8 @@ Minden az y76x67 namespace-ben fut.
 docker build -t 03vmate/python-homework:2.1 container/
 docker push 03vmate/python-homework:2.1
 ```
+
+Verziok: 1.0, 2.0 (uj uzenet, VERSION valtozo nem frissult, 1.0-t jelez), 2.1 (VERSION javitva, 2.0-t jelez).
 
 ## 4. Deploy
 
@@ -158,11 +162,20 @@ python-backend-7cd7886d87-wq9dv          1/1     Running   0          72s
 python-load-generator-5bd99cb86b-kmjfp   1/1     Running   0          4m17s
 ```
 
-- Deployment: a kivant allapot leirasa, frissitesek kezelese ReplicaSet-eken keresztul.
-- ReplicaSet: adott szamu azonos pod futtatasa, hiany eseten uj pod letrehozasa.
-- Service: allando DNS nev es IP a podok elott, terheleselosztas a podok kozott.
-- Pod torlesekor a ReplicaSet uj podot hoz letre, kozben a Service a tobbi podra iranyit.
-- A HPA replikaszama nem valtozik (3 elotte es utana).
+1. Mi a Deployment szerepe?
+   A kivant allapot (image, replikaszam) leirasa, frissitesek kezelese ReplicaSet-eken keresztul.
+
+2. Mi a ReplicaSet szerepe?
+   Adott szamu azonos pod futtatasa, hiany eseten uj pod letrehozasa.
+
+3. Mi a Service szerepe?
+   Allando DNS nev es IP a podok elott, terheleselosztas a podok kozott.
+
+4. Miert nem all le az alkalmazas egy pod torlesekor?
+   A ReplicaSet uj podot hoz letre, kozben a Service a tobbi podra iranyit.
+
+5. Mi tortenik a HPA replikaszammal pod torlesekor?
+   Nem valtozik (3 elotte es utana), a hianyzo pod potlasra kerul.
 
 ## 9. Helm
 
@@ -183,7 +196,7 @@ A deploy.sh telepit ha a release nem letezik, kulonben frissit.
 - A replicas csak telepiteskor kerul beallitasra, kulonben a frissites utkozik a HPA-val.
 - ConfigMap valtozasakor a podok ujraindulnak.
 
-Uninstall utan a chart altal letrehozott osszes eroforras torlesre kerul.
+Uninstall utan a chart altal letrehozott osszes eroforras torlesre kerul. A namespace megmarad, mivel nem a chart hozta letre.
 
 ```
 $ helm uninstall webapp -n y76x67
@@ -253,3 +266,14 @@ $ for i in $(seq 120); do curl -s http://10.254.0.141:30198/api/info; sleep 1; d
 {"hostname":"python-backend-7d8f8ff765-5w2fx","version":"2.0"}
 ...
 ```
+
+Nginx HTML modositasa (ConfigMap):
+
+```
+$ nano helm/webapp/templates/nginx-configmap.yaml   # <h1>Kubernetes homework v2</h1>
+$ nano nginx/index.html                             # ugyanaz a modositas
+$ ./deploy.sh
+$ curl http://10.254.0.141:30198/
+```
+
+A ConfigMap valtozasakor az nginx pod ujraindul, az uj HTML kerul kiszolgalasra.
