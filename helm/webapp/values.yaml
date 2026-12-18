@@ -1,0 +1,41 @@
+python:
+  image: 03vmate/python-homework:2.1
+  replicas: 2
+  servicePort: 47261
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 5
+  cpuTarget: 50
+
+nginx:
+  image: nginx:1.27
+  replicas: 1
+  nodePort: 30198
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+
+loadGenerator:
+  replicas: 1
+  requestInterval: 10
+  computeDuration: 1
+  concurrentRequests: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi

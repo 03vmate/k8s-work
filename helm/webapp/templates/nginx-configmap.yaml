@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+data:
+  default.conf: |
+    server {
+        listen 80;
+
+        location / {
+            root /usr/share/nginx/html;
+        }
+
+        location /api/ {
+            proxy_pass http://python-backend:{{ .Values.python.servicePort }};
+        }
+
+        location /health {
+            proxy_pass http://python-backend:{{ .Values.python.servicePort }};
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head><title>Kubernetes homework</title></head>
+    <body>
+      <h1>Kubernetes homework</h1>
+      <p><a href="/api/message">Get message</a></p>
+      <p><a href="/api/info">Get backend info</a></p>
+      <p><a href="/api/compute?seconds=5">Run computation (5 s)</a></p>
+    </body>
+    </html>
